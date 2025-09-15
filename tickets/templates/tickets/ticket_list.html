@@ -1,0 +1,17 @@
+{% extends 'tickets/base.html' %}
+
+{% block title %}All Tickets{% endblock %}
+
+{% block content %}
+    <h2>All Tickets</h2>
+    <ul class="ticket-list">
+        {% for ticket in tickets %}
+            <li>
+                <h3><a href="{% url 'tickets:ticket_detail' ticket.pk %}">{{ ticket.title }}</a></h3>
+                <p>Status: {{ ticket.get_status_display }}</p>
+            </li>
+        {% empty %}
+            <li>No tickets yet.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

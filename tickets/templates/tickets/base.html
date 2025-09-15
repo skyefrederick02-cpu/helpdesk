@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Helpdesk{% endblock %}</title>
+    <style>
+        body { font-family: sans-serif; margin: 2em; }
+        h1, h2 { color: #333; }
+        .ticket-list { list-style: none; padding: 0; }
+        .ticket-list li { margin-bottom: 1em; border: 1px solid #ccc; padding: 1em; }
+        .ticket-list a { text-decoration: none; color: #007bff; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><a href="{% url 'tickets:ticket_list' %}">Helpdesk</a></h1>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

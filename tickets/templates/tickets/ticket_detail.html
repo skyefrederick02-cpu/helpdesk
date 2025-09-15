@@ -1,0 +1,14 @@
+{% extends 'tickets/base.html' %}
+
+{% block title %}{{ ticket.title }}{% endblock %}
+
+{% block content %}
+    <h2>{{ ticket.title }}</h2>
+    <p><strong>Status:</strong> {{ ticket.get_status_display }}</p>
+    <p><strong>Created:</strong> {{ ticket.created_at }}</p>
+    <p><strong>Last Updated:</strong> {{ ticket.updated_at }}</p>
+    <hr>
+    <div>
+        {{ ticket.description|linebreaks }}
+    </div>
+{% endblock %}
