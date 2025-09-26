@@ -1,0 +1,23 @@
+{% extends 'tickets/base.html' %}
+
+{% block title %}Заявка: {{ ticket.title }}{% endblock %}
+
+{% block content %}
+    <h1>{{ ticket.title }}</h1>
+    <div class="card">
+        <div class="card-header">
+            Детали заявки
+        </div>
+        <div class="card-body">
+            <p><strong>Статус:</strong> {{ ticket.get_status_display }}</p>
+            <p><strong>Описание:</strong></p>
+            <p>{{ ticket.description|linebreaks }}</p>
+        </div>
+        <div class="card-footer text-muted">
+            Создана: {{ ticket.created_at|date:"d.m.Y H:i" }} | Обновлена: {{ ticket.updated_at|date:"d.m.Y H:i" }}
+        </div>
+    </div>
+    <a href="{% url 'ticket_list' %}" class="btn btn-secondary mt-3">Назад к списку</a>
+    <a href="{% url 'ticket_update' ticket.pk %}" class="btn btn-warning mt-3">Редактировать</a>
+    <a href="{% url 'ticket_delete' ticket.pk %}" class="btn btn-danger mt-3">Удалить</a>
+{% endblock %}
